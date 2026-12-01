@@ -115,6 +115,12 @@ def flatten_alpha(image):
     return white
 
 
+with Image.open(image_path) as image:
+    prepared_image = ImageOps.pad(
+        flatten_alpha(ImageOps.exif_transpose(image)), (2048, 2048),
+        method=Image.Resampling.BICUBIC, color=(127, 127, 127),
+    )
+
 model_path = snapshot_download(model_name)
 tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
 options = {"low_cpu_mem_usage": True}
@@ -140,11 +146,8 @@ def generate(*args, **kwargs):
 model.generate = generate
 with TemporaryDirectory() as directory:
     prepared = Path(directory) / "input.png"
-    with Image.open(image_path) as image:
-        ImageOps.pad(
-            flatten_alpha(ImageOps.exif_transpose(image)), (2048, 2048),
-            method=Image.Resampling.BICUBIC, color=(127, 127, 127),
-        ).save(prepared)
+    prepared_image.save(prepared)
+    prepared_image.close()
     with torch.inference_mode():
         raw = model.infer(
             tokenizer, prompt="<image> SVG:", image_file=str(prepared),

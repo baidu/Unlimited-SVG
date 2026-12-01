@@ -39,6 +39,8 @@ model = AutoModel.from_pretrained(
     model_path, trust_remote_code=True, use_safetensors=True,
     torch_dtype=torch.bfloat16, attn_implementation="eager", **options,
 ).eval().cuda()
+# Release the fallback CPU state dict once the weights are on the GPU.
+del options
 original_generate = model.generate
 
 def generate(*args, **kwargs):

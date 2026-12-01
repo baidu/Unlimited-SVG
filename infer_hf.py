@@ -11,6 +11,7 @@ from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
 
+from fast_decode import fast_generate
 from ops_opt import apply_optimizations
 
 MODEL_NAME = "baidu/Unlimited-SVG"
@@ -41,6 +42,17 @@ def parse_args() -> argparse.Namespace:
         choices=["auto", "triton", "pytorch", "none"],
         default="auto",
         help="Runtime operator optimization backend (default: auto)",
+    )
+    parser.add_argument(
+        "--fast-decode",
+        action="store_true",
+        help="Use Static KV Cache + CUDA Graphs + Split-K FlashDecoding for LLM decode",
+    )
+    parser.add_argument(
+        "--spec-draft",
+        type=int,
+        default=0,
+        help="Optional lossless N-gram speculative draft length (requires --fast-decode, e.g. 4)",
     )
     return parser.parse_args()
 
@@ -73,6 +85,20 @@ def main() -> None:
 
     def generate(*g_args, **g_kwargs):
         g_kwargs.pop("temperature", None)
+        if args.fast_decode:
+            inp_ids = g_args[0] if g_args else g_kwargs.get("input_ids")
+            return fast_generate(
+                model,
+                input_ids=inp_ids,
+                images=g_kwargs.get("images"),
+                images_seq_mask=g_kwargs.get("images_seq_mask"),
+                images_spatial_crop=g_kwargs.get("images_spatial_crop"),
+                max_new_tokens=30000,
+                eos_token_id=g_kwargs.get("eos_token_id"),
+                temperature=0.0,
+                use_cuda_graph=True,
+                speculative_draft_len=args.spec_draft,
+            )
         g_kwargs.update(
             max_new_tokens=30000,
             no_repeat_ngram_size=0,
@@ -91,7 +117,8 @@ def main() -> None:
                 method=Image.Resampling.BICUBIC,
                 color=(127, 127, 127),
             ).save(prepared)
-        with torch.inference_mode():
+        ctx = torch.no_grad() if args.fast_decode else torch.inference_mode()
+        with ctx:
             raw = model.infer(
                 tokenizer,
                 prompt="<image> SVG:",

@@ -164,7 +164,7 @@ Path("output.svg").write_text(svg, encoding="utf-8")
 CUDA_VISIBLE_DEVICES=0 .venv-svg-hf/bin/python infer_hf.py /path/to/image.png
 ```
 
-`infer_hf.py` enables runtime operator optimizations (`ops_opt.py`) by default (`--opt-backend auto`), avoiding the ~6 GB 2048 × 2048 SAM relative-position bias tensor via Triton fused FlashAttention (when `triton` is installed) or Q-chunked PyTorch SDPA, switching LLM attention to SDPA, fusing RMSNorm with `F.rms_norm`, and streamlining single-token MoE decode. Pass `--opt-backend none` to reproduce the unpatched eager baseline.
+`infer_hf.py` enables runtime operator optimizations (`ops_opt.py` + `fused_moe.py`) by default (`--opt-backend auto`), avoiding the ~6 GB 2048 × 2048 SAM relative-position bias tensor via Triton fused FlashAttention (when `triton` is installed) or Q-chunked PyTorch SDPA, switching LLM attention to SDPA, fusing RMSNorm with `F.rms_norm`, and packing MoE experts for fused decode. Pass `--fast-decode` to enable bucketed Static KV Cache + CUDA Graphs + Triton Split-K FlashDecoding (`flash_decode.py` / `fast_decode.py`), and optionally `--spec-draft 4` for lossless SVG N-gram self-speculative decoding. Pass `--opt-backend none` to reproduce the unpatched eager baseline.
 
 The first run downloads the model weights from Hugging Face and stores them in
 the local Hugging Face cache. Subsequent runs reuse the cached files.

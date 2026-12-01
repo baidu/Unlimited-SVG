@@ -20,6 +20,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from flash_decode import triton_flash_decode
+from fused_moe import pack_and_patch_moe
+
 try:
     import triton
     import triton.language as tl
@@ -533,8 +536,26 @@ def _make_llama_sdpa_forward():
 
         kv_len = key_states.shape[-2]
 
+        # Unlock Triton Split-K FlashDecoding for dynamic-length Static KV Cache (CUDA Graph safe)
+        if (
+            bsz == 1
+            and q_len == 1
+            and TRITON_AVAILABLE
+            and query_states.is_cuda
+            and getattr(past_key_value, "cur_len_gpu", None) is not None
+            and not getattr(past_key_value, "prefill_mode", False)
+        ):
+            attn_output = triton_flash_decode(
+                query_states,
+                key_states,
+                value_states,
+                past_key_value.cur_len_gpu,
+                past_key_value.flash_mid_out,
+                past_key_value.flash_mid_lse,
+                num_splits=8,
+            )
         # Unlock FlashAttention / MemEfficient SDPA fast paths for single-sequence inference
-        if bsz == 1 and q_len == 1:
+        elif bsz == 1 and q_len == 1 and attention_mask is None:
             # Single unpadded decode token attends to all valid cached keys
             attn_output = F.scaled_dot_product_attention(
                 query_states,
@@ -544,7 +565,7 @@ def _make_llama_sdpa_forward():
                 dropout_p=0.0,
                 is_causal=False,
             )
-        elif bsz == 1 and q_len == kv_len:
+        elif bsz == 1 and q_len == kv_len and attention_mask is None:
             # Standard causal prefill without padding
             attn_output = F.scaled_dot_product_attention(
                 query_states,
@@ -636,6 +657,7 @@ def apply_optimizations(model: nn.Module, backend: str = "auto") -> Dict[str, in
         "sam_attn_patched": 0,
         "llm_sdpa_patched": 0,
         "moe_patched": 0,
+        "moe_mode": "none",
         "rmsnorm_patched": 0,
     }
     if resolved == "none":
@@ -664,11 +686,16 @@ def apply_optimizations(model: nn.Module, backend: str = "auto") -> Dict[str, in
             mod.forward = types.MethodType(llama_sdpa_fwd, mod)
             stats["llm_sdpa_patched"] += 1
 
-        # 3. DeepSeek-V2 MoE single-token decode fast path
+        # 3. DeepSeek-V2 MoE fused decode (BF16 / 4-bit NF4) with fallback
         elif cls_name == "DeepseekV2MoE" and hasattr(mod, "moe_infer"):
             if not hasattr(mod, "_orig_moe_infer"):
                 mod._orig_moe_infer = mod.moe_infer
-            mod.moe_infer = types.MethodType(moe_fast_infer, mod)
+            fused_mode = pack_and_patch_moe(mod, use_triton=use_triton)
+            if fused_mode is not None:
+                stats["moe_mode"] = fused_mode
+            else:
+                mod.moe_infer = types.MethodType(moe_fast_infer, mod)
+                stats["moe_mode"] = "python_topk"
             stats["moe_patched"] += 1
 
         # 4. Native C++ Fused RMSNorm (DeepseekV2RMSNorm)
@@ -677,5 +704,8 @@ def apply_optimizations(model: nn.Module, backend: str = "auto") -> Dict[str, in
                 mod._orig_forward = mod.forward
             mod.forward = types.MethodType(rmsnorm_fwd, mod)
             stats["rmsnorm_patched"] += 1
+
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     return stats

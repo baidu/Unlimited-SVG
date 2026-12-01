@@ -10,6 +10,7 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+from image_input import normalize_grayscale_depth
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -17,6 +18,7 @@ image_path = sys.argv[1]
 
 def flatten_alpha(image):
     """Composite transparent pixels onto white so they do not turn black."""
+    image = normalize_grayscale_depth(image)
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")

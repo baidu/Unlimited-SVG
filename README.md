@@ -85,14 +85,12 @@ uv pip install --python .venv-svg-hf/bin/python \
   huggingface_hub==0.36.0
 ```
 
-Save the following code as `infer_hf.py`.
+Run `infer_hf.py` from the checkout so it can import `svg_output.py`.
 
 ```python
-import re
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree
 
 import torch
 from PIL import Image, ImageOps
@@ -100,6 +98,8 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+
+from svg_output import extract_svg
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -153,11 +153,7 @@ with TemporaryDirectory() as directory:
         )
 
 Path("output.txt").write_text(raw, encoding="utf-8")
-match = re.search(r"<svg\b.*?</svg>", raw, re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+svg = extract_svg(raw, "output.txt")
 Path("output.svg").write_text(svg, encoding="utf-8")
 ```
 
@@ -214,18 +210,18 @@ LD_LIBRARY_PATH="$VLLM_CUDNN_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
   --host 127.0.0.1 --port 10000
 ```
 
-Save the following code as `infer_vllm.py`.
+Run `infer_vllm.py` from the checkout so it can import `svg_output.py`.
 
 ```python
 import base64
 import io
-import re
 import sys
 from pathlib import Path
-from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+
+from svg_output import extract_svg
 
 
 def flatten_alpha(image):
@@ -260,11 +256,7 @@ with client.chat.completions.create(
         if chunk.choices:
             output.write(chunk.choices[0].delta.content or "")
 
-match = re.search(r"<svg\b.*?</svg>", raw_path.read_text(encoding="utf-8"), re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output-vllm.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+svg = extract_svg(raw_path.read_text(encoding="utf-8"), raw_path)
 Path("output-vllm.svg").write_text(svg, encoding="utf-8")
 ```
 

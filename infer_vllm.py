@@ -1,12 +1,12 @@
 import base64
 import io
-import re
 import sys
 from pathlib import Path
-from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+
+from svg_output import extract_svg
 
 
 def flatten_alpha(image):
@@ -41,9 +41,5 @@ with client.chat.completions.create(
         if chunk.choices:
             output.write(chunk.choices[0].delta.content or "")
 
-match = re.search(r"<svg\b.*?</svg>", raw_path.read_text(encoding="utf-8"), re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output-vllm.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+svg = extract_svg(raw_path.read_text(encoding="utf-8"), raw_path)
 Path("output-vllm.svg").write_text(svg, encoding="utf-8")

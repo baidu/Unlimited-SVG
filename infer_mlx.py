@@ -35,12 +35,12 @@ from xml.etree import ElementTree
 
 import mlx.core as mx
 import numpy as np
+from huggingface_hub import snapshot_download
+from huggingface_hub.errors import LocalEntryNotFoundError
 from mlx.utils import tree_map
 from mlx_vlm import load
 from mlx_vlm.models.cache import KVCache
 from mlx_vlm.models.deepseekocr import sam
-from huggingface_hub import snapshot_download
-from huggingface_hub.errors import LocalEntryNotFoundError
 from PIL import Image, ImageOps
 
 DEFAULT_MODEL = "Xylolabs/Unlimited-SVG-MLX-bf16"
@@ -51,33 +51,37 @@ ROWS = 8  # query rows of the 128 x 128 SAM grid per attention chunk
 
 
 def sam_global_attention(self, x):
-    """SAM attention with the relative-position bias built a few rows at a time.
+    """SAM attention with the relative-position bias built in row chunks.
 
-    The stock layer builds heads x N x N bias values at once (N = 16,384 at
-    2048 px). The result is the same; only the peak memory differs.
+    The stock layer builds heads x N x N bias values at once (N = 16,384
+    tokens at 2048 px). The result is the same; only the peak memory differs.
     """
-    B, H, W, _ = x.shape
-    N = H * W
-    if not self.use_rel_pos or N <= 4096:
+    batch, height, width, _ = x.shape
+    tokens = height * width
+    if not self.use_rel_pos or tokens <= 4096:
         return _stock_attention(self, x)
     heads = self.num_heads
-    qkv = self.qkv(x).reshape(B, N, 3, heads, -1).transpose(2, 0, 3, 1, 4)
+    qkv = (
+        self.qkv(x)
+        .reshape(batch, tokens, 3, heads, -1)
+        .transpose(2, 0, 3, 1, 4)
+    )
     q, k, v = qkv[0], qkv[1], qkv[2]
     dim = q.shape[-1]
-    rel_h = sam.get_rel_pos(H, H, self.rel_pos_h)
-    rel_w = sam.get_rel_pos(W, W, self.rel_pos_w)
-    grid = q.reshape(B, heads, H, W, dim)
+    rel_h = sam.get_rel_pos(height, height, self.rel_pos_h)
+    rel_w = sam.get_rel_pos(width, width, self.rel_pos_w)
+    grid = q.reshape(batch, heads, height, width, dim)
     out = []
-    for top in range(0, H, ROWS):
+    for top in range(0, height, ROWS):
         rows = grid[:, :, top : top + ROWS]
         n = rows.shape[2]
         bias_h = mx.einsum("bnhwc,hkc->bnhwk", rows, rel_h[top : top + n])
         bias_w = mx.einsum("bnhwc,wkc->bnhwk", rows, rel_w)
         bias = (bias_h[..., :, None] + bias_w[..., None, :]).reshape(
-            B, heads, n * W, N
+            batch, heads, n * width, tokens
         )
         part = mx.fast.scaled_dot_product_attention(
-            rows.reshape(B, heads, n * W, dim),
+            rows.reshape(batch, heads, n * width, dim),
             k,
             v,
             scale=self.scale,
@@ -86,7 +90,11 @@ def sam_global_attention(self, x):
         mx.eval(part)
         out.append(part)
     y = mx.concatenate(out, axis=2)
-    y = y.reshape(B, heads, H, W, dim).transpose(0, 2, 3, 1, 4).reshape(B, H, W, -1)
+    y = (
+        y.reshape(batch, heads, height, width, dim)
+        .transpose(0, 2, 3, 1, 4)
+        .reshape(batch, height, width, -1)
+    )
     return self.proj(y)
 
 
@@ -112,26 +120,38 @@ def prepare_image(path):
 
 
 def resolve_model(model):
-    """Return a local directory for MODEL: a path as given, else the HF cache, else a download."""
+    """Return a local directory for MODEL.
+
+    A directory is used as given; a repo ID is read from the Hugging Face
+    cache, and downloaded only when it is not cached.
+    """
     path = Path(model).expanduser()
     if path.is_dir():
         return str(path)
     try:
         return snapshot_download(model, local_files_only=True)
     except LocalEntryNotFoundError:
-        print(f"{model} is not in the Hugging Face cache; downloading", file=sys.stderr)
+        print(
+            f"{model} is not in the Hugging Face cache; downloading",
+            file=sys.stderr,
+        )
         return snapshot_download(model)
 
 
 def load_model(path):
     model, processor = load(resolve_model(path))
     for part in (model.sam_model, model.vision_model, model.projector):
-        part.update(tree_map(lambda p: p.astype(mx.float32), part.parameters()))
+        part.update(
+            tree_map(lambda p: p.astype(mx.float32), part.parameters())
+        )
     return model, processor
 
 
 def prefill(model, processor, image):
-    """Run the image and the prompt; return the next-token logits and the cache."""
+    """Run the image and the prompt.
+
+    Returns the next-token logits and the KV cache.
+    """
     inputs = processor(
         text=PROMPT,
         images=[image],
@@ -160,7 +180,9 @@ def generate(model, processor, image, max_tokens=30000, temperature=0.0):
     logits, cache = prefill(model, processor, image)
     for _ in range(max_tokens):
         if temperature > 0:
-            token = mx.random.categorical(logits.astype(mx.float32) / temperature)
+            token = mx.random.categorical(
+                logits.astype(mx.float32) / temperature
+            )
         else:
             token = mx.argmax(logits, axis=-1)
         mx.eval(token)
@@ -187,7 +209,9 @@ def main():
     image = prepare_image(args.image)
     ids = []
     prefill_start = start = last = time.perf_counter()
-    for token in generate(model, processor, image, args.max_tokens, args.temperature):
+    for token in generate(
+        model, processor, image, args.max_tokens, args.temperature
+    ):
         ids.append(token)
         last = time.perf_counter()
         if len(ids) == 1:
@@ -198,9 +222,12 @@ def main():
     text = tokenizer.decode(ids)
     if ids:
         rate = (len(ids) - 1) / (last - start) if len(ids) > 1 else 0.0
+        prefill_seconds = start - prefill_start
+        decode_seconds = last - start
         print(
-            f"load {load_seconds:.1f}s | prefill {start - prefill_start:.1f}s | "
-            f"decode {len(ids)} tokens in {last - start:.1f}s ({rate:.1f} tokens/s) | "
+            f"load {load_seconds:.1f}s | prefill {prefill_seconds:.1f}s | "
+            f"decode {len(ids)} tokens in {decode_seconds:.1f}s "
+            f"({rate:.1f} tokens/s) | "
             f"total {time.perf_counter() - load_start:.1f}s, "
             f"peak memory {mx.get_peak_memory() / 2**30:.1f} GB"
         )
@@ -209,7 +236,9 @@ def main():
     out.with_suffix(".txt").write_text(text, encoding="utf-8")
     match = re.search(r"<svg\b.*?</svg>", text, re.DOTALL)
     if match is None:
-        raise SystemExit(f"Incomplete SVG; the raw output is {out.with_suffix('.txt')}")
+        raise SystemExit(
+            f"Incomplete SVG; the raw output is {out.with_suffix('.txt')}"
+        )
     ElementTree.fromstring(match.group())
     out.write_text(match.group(), encoding="utf-8")
     print(f"wrote {out}")

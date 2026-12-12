@@ -181,6 +181,12 @@ Path("output.svg").write_text(svg, encoding="utf-8")
 CUDA_VISIBLE_DEVICES=0 .venv-svg-hf/bin/python infer_hf.py /path/to/image.png
 ```
 
+On Apple Silicon (MPS) or CPU, `infer_hf.py` selects the device automatically:
+
+```bash
+.venv-svg-hf/bin/python infer_hf.py /path/to/image.png
+```
+
 The first run downloads the model weights from Hugging Face and stores them in
 the local Hugging Face cache. Subsequent runs reuse the cached files.
 

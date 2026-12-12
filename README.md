@@ -70,7 +70,8 @@ driver, and a free BF16-capable GPU. Use the Hugging Face model `baidu/Unlimited
 2048 × 2048 global inference. Both examples use `ImageOps.pad` to resize
 the long edge to 2048 pixels while preserving the aspect ratio, then center
 the image on a gray **2048 × 2048** canvas without tiling. Transparent pixels
-are composited onto white first, so images with alpha do not turn black.
+are composited onto white first, so images with alpha do not turn black. Both
+scripts use `image_input.py` from the repository root to scale 16-bit grayscale samples.
 
 ### Temperature
 
@@ -116,6 +117,7 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+from image_input import normalize_grayscale_depth
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -123,6 +125,7 @@ image_path = sys.argv[1]
 
 def flatten_alpha(image):
     """Composite transparent pixels onto white so they do not turn black."""
+    image = normalize_grayscale_depth(image)
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")
@@ -242,10 +245,12 @@ from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+from image_input import normalize_grayscale_depth
 
 
 def flatten_alpha(image):
     """Composite transparent pixels onto white so they do not turn black."""
+    image = normalize_grayscale_depth(image)
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")

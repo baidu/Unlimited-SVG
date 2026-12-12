@@ -7,10 +7,12 @@ from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+from image_input import normalize_grayscale_depth
 
 
 def flatten_alpha(image):
     """Composite transparent pixels onto white so they do not turn black."""
+    image = normalize_grayscale_depth(image)
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")

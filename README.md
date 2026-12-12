@@ -104,11 +104,9 @@ uv pip install --python .venv-svg-hf/bin/python \
 Save the following code as `infer_hf.py`.
 
 ```python
-import re
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree
 
 import torch
 from PIL import Image, ImageOps
@@ -116,6 +114,14 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+
+from svg_utils import (
+    IncompleteSVGError,
+    SVGValidationError,
+    extract_svg,
+    sanitize_svg,
+    validate_svg,
+)
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -169,11 +175,19 @@ with TemporaryDirectory() as directory:
         )
 
 Path("output.txt").write_text(raw, encoding="utf-8")
-match = re.search(r"<svg\b.*?</svg>", raw, re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+try:
+    svg, stripped = sanitize_svg(extract_svg(raw))
+except IncompleteSVGError as exc:
+    raise RuntimeError(f"Incomplete SVG. See output.txt. ({exc})") from exc
+try:
+    validate_svg(svg)
+except SVGValidationError as exc:
+    Path("output.invalid.svg").write_text(svg, encoding="utf-8")
+    raise RuntimeError(
+        f"Invalid SVG. Wrote output.invalid.svg. ({exc})"
+    ) from exc
+if stripped:
+    print(f"removed {stripped} leaked special token(s) from the SVG")
 Path("output.svg").write_text(svg, encoding="utf-8")
 ```
 
@@ -235,13 +249,19 @@ Save the following code as `infer_vllm.py`.
 ```python
 import base64
 import io
-import re
 import sys
 from pathlib import Path
-from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+
+from svg_utils import (
+    IncompleteSVGError,
+    SVGValidationError,
+    extract_svg,
+    sanitize_svg,
+    validate_svg,
+)
 
 
 def flatten_alpha(image):
@@ -276,11 +296,19 @@ with client.chat.completions.create(
         if chunk.choices:
             output.write(chunk.choices[0].delta.content or "")
 
-match = re.search(r"<svg\b.*?</svg>", raw_path.read_text(encoding="utf-8"), re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output-vllm.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+try:
+    svg, stripped = sanitize_svg(extract_svg(raw_path.read_text(encoding="utf-8")))
+except IncompleteSVGError as exc:
+    raise RuntimeError(f"Incomplete SVG. See output-vllm.txt. ({exc})") from exc
+try:
+    validate_svg(svg)
+except SVGValidationError as exc:
+    Path("output-vllm.invalid.svg").write_text(svg, encoding="utf-8")
+    raise RuntimeError(
+        f"Invalid SVG. Wrote output-vllm.invalid.svg. ({exc})"
+    ) from exc
+if stripped:
+    print(f"removed {stripped} leaked special token(s) from the SVG")
 Path("output-vllm.svg").write_text(svg, encoding="utf-8")
 ```
 

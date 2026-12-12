@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <rect id="face-card" width="164" height="131" rx="9" fill="#ffffff" stroke="#e5eaed" y="0" stroke-width="2"/>
+    <g id="home" fill="none" stroke="currentColor" stroke-width="5">
+      <path d="M0 0H41V41H0Z"/>
+    </g>
+    <g id="search" fill="none" stroke="currentColor" stroke-width="5">
+      <circle cx="23" cy="23" r="21"/>
+    </g>
+    <path id="plus" d="M-2-20H2V-2H20V2H2V20H-2V2H-20V-2H-2Z" fill="currentColor"/>
+    <path id="arrow" d="M0-1H40V2H0ZM40-4 50 0 40 4Z" fill="currentColor"/>
+    <path id="triangle" d="M0 0 23 47H-23Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path id="outline" d="M0 0H41V41H0Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path id="diamond" d="M0 0 41 47H0Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path id="right-angle" d="M0 0H41V41H0ZM0 20H41V23H0Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path id="cross" d="M0 0H41V41H0ZM20 0V41M0 20H41" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path id="curve" d="M0 0C8 0 12 5 15 10L13 12C10 6 6 3 0 3Z" fill="currentColor"/>
+    <path id="open-arrow" d="M0 0 8 8 0 16 3 18 12 8 8 0Z" fill="currentColor"/>
+  </defs>
+  <g id="background">
+    <path d="M0 0H1024V1024H0Z" fill="#f7f8fa"/>
+    <path d="M0 0H1024V73H0Z" fill="#151b28"/>
+  </g>
+  <g id="header" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="8">
+    <text x="47" y="30" font-size="22" font-weight="400" data-ocr="ICON LIBRARY / press kit v12">ICON LIBRARY / press kit v12</text>
+  </g>
+  <g id="card-frames" font-size="8">
+    <g id="card-surfaces">
+      <use href="#face-card" x="22" y="72"/>
+      <use href="#face-card" x="170" y="72"/>
+      <use href="#face-card" x="218" y="72"/>
+      <use href="#face-card" x="316" y="72"/>
+      <use href="#face-card" x="364" y="72"/>
+      <use href="#face-card" x="462" y="72"/>
+      <use href="#face-card" x="510" y="72"/>
+      <use href="#face-card" x="608" y="72"/>
+      <use href="#face-card" x="656" y="72"/>
+      <use href="#face-card" x="704" y="72"/>
+      <use href="#face-card" x="952" y="72"/>
+      <use href="#face-card" x="22" y="120"/>
+      <use href="#face-card" x="163" y="120"/>
+      <use href="#face-card" x="212" y="120"/>
+      <use href="#face-card" x="310" y="120"/>
+      <use href="#face-card" x="358" y="120"/>
+      <use href="#face-card" x="456" y="120"/>
+      <use href="#face-card" x="504" y="120"/>
+      <use href="#face-card" x="602" y="120"/>
+      <use href="#face-card" x="650" y="120"/>
+      <use href="#face-card" x="748" y="120"/>
+      <use href="#face-card" x="952" y="120"/>
+      <use href="#face-card" x="22" y="168"/>
+      <use href="#face-card" x="163" y="168"/>
+      <use href="#face-card" x="212" y="168"/>
+      <use href="#face-card" x="310" y="168"/>
+      <use href="#face-card" x="360" y="168"/>
+      <use href="#face-card" x="456" y="168"/>
+      <use href="#face-card" x="504" y="168"/>
+      <use href="#face-card" x="602" y="168"/>
+      <use href="#face-card" x="650" y="168"/>
+      <use href="#face-card" x="748" y="168"/>
+      <use href="#face-card" x="952" y="168"/>
+      <use href="#face-card" x="22" y="216"/>
+      <use href="#face-card" x="163" y="216"/>
+      <use href="#face-card" x="212" y="216"/>
+      <use href="#face-card" x="310" y="216"/>
+      <use href="#face-card" x="360" y="216"/>
+      <use href="#face-card" x="456" y="216"/>
+      <use href="#face-card" x="504" y="216"/>
+      <use href="#face-card" x="602" y="216"/>
+      <use href="#face-card" x="650" y="216"/>
+      <use href="#face-card" x="748" y="216"/>
+      <use href="#face-card" x="952" y="216"/>
+      <use href="#face-card" x="22" y="264"/>
+      <use href="#face-card" x="163" y="264"/>
+      <use href="#face-card" x="212" y="264"/>
+      <use href="#face-card" x="310" y="264"/>
+      <use href="#face-card" x="360" y="264"/>
+      <use href="#face-card" x="456" y="264"/>
+      <use href="#face-card" x="504" y="264"/>
+      <use href="#face-card" x="602" y="264"/>
+      <use href="#face-card" x="650" y="264"/>
+      <use href="#face-card" x="748" y="264"/>
+      <use href="#face-card" x="952" y="264"/>
+      <use href="#face-card" x="22" y="312"/>
+      <use href="#face-card" x="163" y="312"/>
+      <use href="#face-card" x="212" y="312"/>
+      <use href="#face-card" x="310" y="312"/>
+      <use href="#face-card" x="360" y="312"/>
+      <use href="#face-card" x="456" y="312"/>
+      <use href="#face-card" x="504" y="312"/>
+      <use href="#face-card" x="602" y="312"/>
+      <use href="#face-card" x="650" y="312"/>
+      <use href="#face-card" x="748" y="312"/>
+      <use href="#face-card" x="952" y="312"/>
+      <use href="#face-card" x="22" y="360"/>
+      <use href="#face-card" x="163" y="360"/>
+      <use href="#face-card" x="212" y="360"/>
+      <use href="#face-card" x="310" y="360"/>
+      <use href="#face-card" x="360" y="360"/>
+      <use href="#face-card" x="456" y="360"/>
+      <use href="#face-card" x="504" y="360"/>
+      <use href="#face-card" x="602" y="360"/>
+      <use href="#face-card" x="650" y="360"/>
+      <use href="#face-card" x="748" y="360"/>
+      <use href="#face-card" x="952" y="360"/>
+      <use href="#face-card" x="22" y="408"/>
+      <use href="#face-card" x="163" y="408"/>
+      <use href="#face-card" x="212" y="408"/>
+      <use href="#face-card" x="310" y="408"/>
+      <use href="#face-card" x="360" y="408"/>
+      <use href="#face-card" x="456" y="408"/>
+      <use href="#face-card" x="504" y="408"/>
+      <use href="#face-card" x="602" y="408"/>
+      <use href="#face-card" x="650" y="408"/>
+      <use href="#face-card" x="748" y="408"/>
+      <use href="#face-card" x="952" y="408"/>
+      <use href="#face-card" x="22" y="456"/>
+      <use href="#face-card" x="163" y="456"/>
+      <use href="#face-card" x="212" y="456"/>
+      <use href="#face-card" x="310" y="456"/>
+      <use href="#face-card" x="360" y="456"/>
+      <use href="#face-card" x="456" y="456"/>
+      <use href="#face-card" x="504" y="456"/>
+      <use href="#face-card" x="602" y="456"/>
+      <use href="#face-card" x="650" y="456"/>
+      <use href="#face-card" x="748" y="456"/>
+      <use href="#face-card" x="952" y="456"/>
+      <use href="#face-card" x="22" y="504"/>
+      <use href="#face-card" x="163" y="504"/>
+      <use href="#face-card" x="212" y="504"/>
+      <use href="#face-card" x="310" y="504"/>
+      <use href="#face-card" x="360" y="504"/>
+      <use href="#face-card" x="456" y="504"/>
+      <use href="#face-card" x="504" y="504"/>
+      <use href="#face-card" x="602" y="504"/>
+      <use href="#face-card" x="650" y="504"/>
+      <use href="#face-card" x="748" y="504"/>
+      <use href="#face-card" x="952" y="504"/>
+      <use href="#face-card" x="22" y="552"/>
+      <use href="#face-card" x="163" y="552"/>
+      <use href="#face-card" x="212" y="552"/>
+      <use href="#face-card" x="310" y="552"/>
+      <use href="#face-card" x="360" y="552"/>
+      <use href="#face-card" x="456" y="552"/>
+      <use href="#face-card" x="504" y="552"/>
+      <use href="#face-card" x="602" y="552"/>
+      <use href="#face-card" x="650" y="552"/>
+      <use href="#face-card" x="748" y="552"/>
+      <use href="#face-card" x="952" y="552"/>
+      <use href="#face-card" x="22" y="600"/>
+      <use href="#face-card" x="163" y="600"/>
+      <use href="#face-card" x="212" y="600"/>
+      <use href="#face-card" x="310" y="600"/>
+      <use href="#face-card" x="360" y="600"/>
+      <use href="#face-card" x="456" y="600"/>
+      <use href="#face-card" x="504" y="600"/>
+      <use href="#face-card" x="602" y="600"/>
+      <use href="#face-card" x="650" y="600"/>
+      <use href="#face-card" x="748" y="600"/>
+      <use href="#face-card" x="952" y="600"/>
+      <use href="#face-card" x="22" y="648"/>
+      <use href="#face-card" x="163" y="648"/>
+      <use href="#face-card" x="212" y="648"/>
+      <use href="#face-card" x="310" y="648"/>
+      <use href="#face-card" x="360" y="648"/>
+      <use href="#face-card" x="456" y="648"/>
+      <use href="#face-card" x="504" y="648"/>
+      <use href="#face-card" x="602" y="648"/>
+      <use href="#face-card" x="650" y="648"/>
+      <use href="#face-card" x="748" y="648"/>
+      <use href="#face-card" x="952" y="648"/>
+      <use href="#face-card" x="22" y="696"/>
+      <use href="#face-card" x="163" y="696"/>
+      <use href="#face-card" x="212" y="696"/>
+      <use href="#face-card" x="310" y="696"/>
+      <use href="#face-card" x="360" y="696"/>
+      <use href="#face-card" x="456" y="696"/>
+      <use href="#face-card" x="504" y="696"/>
+      <use href="#face-card" x="602" y="696"/>
+      <use href="#face-card" x="650" y="696"/>
+      <use href="#face-card" x="748" y="696"/>
+      <use href="#face-card" x="952" y="696"/>
+      <use href="#face-card" x="22" y="744"/>
+      <use href="#face-card" x="163" y="744"/>
+      <use href="#face-card" x="212" y="744"/>
+      <use href="#face-card" x="310" y="744"/>
+      <use href="#face-card" x="360" y="744"/>
+      <use href="#face-card" x="456" y="744"/>
+      <use href="#face-card" x="504" y="744"/>
+      <use href="#face-card" x="602" y="744"/>
+      <use href="#face-card" x="650" y="744"/>
+      <use href="#face-card" x="748" y="744"/>
+      <use href="#face-card" x="952" y="744"/>
+      <use href="#face-card" x="22" y="792"/>
+      <use href="#face-card" x="163" y="792"/>
+      <use href="#face-card" x="212" y="792"/>
+      <use href="#face-card" x="310" y="792"/>
+      <use href="#face-card" x="360" y="792"/>
+      <use href="#face-card" x="456" y="792"/>
+      <use href="#face-card" x="504" y="792"/>
+      <use href="#face-card" x="602" y="792"/>
+      <use href="#face-card" x="650" y="792"/>
+      <use href="#face-card" x="748" y="792"/>
+      <use href="#face-card" x="952" y="792"/>
+      <use href="#face-card" x="22" y="840"/>
+      <use href="#face-card" x="163" y="840"/>
+      <use href="#face-card" x="212" y="840"/>
+      <use href="#face-card" x="310" y="840"/>
+      <use href="#face-card" x="360" y="840"/>
+      <use href="#face-card" x="456" y="840"/>
+      <use href="#face-card" x="504" y="840"/>
+      <use href="#face-card" x="602" y="840"/>
+      <use href="#face-card" x="650" y="840"/>
+      <use href="#face-card" x="748" y="840"/>
+      <use href="#face-card" x="952" y="840"/>
+      <use href="#face-card" x="22" y="888"/>
+      <use href="#face-card" x="163" y="888"/>
+      <use href="#face-card" x="212" y="888"/>
+      <use href="#face-card" x="310" y="888"/>
+      <use href="#face-card" x="360" y="888"/>
+      <use href="#face-card" x="456" y="888"/>
+      <use href="#face-card" x="504" y="888"/>
+      <use href="#face-card" x="602" y="888"/>
+      <use href="#face-card" x="650" y="888"/>
+      <use href="#face-card" x="748" y="888"/>
+      <use href="#face-card" x="952" y="888"/>
+      <use href="#face-card" x="22" y="936"/>
+      <use href="#face-card" x="163" y="936"/>
+      <use href="#face-card" x="212" y="936"/>
+      <use href="#face-card" x="310" y="936"/>
+      <use href="#face-card" x="360" y="936"/>
+      <use href="#face-card" x="456" y="936"/>
+      <use href="#face-card" x="504" y="936"/>
+      <use href="#face-card" x="602" y="936"/>
+      <use href="#face-card" x="650" y="936"/>
+      <use href="#face-card" x="748" y="936"/>
+      <use href="#face-card" x="952" y="936"/>
+      <use href="#face-card" x="22" y="984"/>
+      <use href="#face-card" x="163" y="984"/>
+      <use href="#face-card" x="212" y="984"/>
+      <use href="#face-card" x="310" y="984"/>
+      <use href="#face-card" x="360" y="984"/>
+      <use href="#face-card" x="456" y="984"/>
+      <use href="#face-card" x="504" y="984"/>
+      <use href="#face-card" x="602" y="984"/>
+      <use href="#face-card" x="650" y="984"/>
+      <use href="#face-card" x="748" y="984"/>
+      <use href="#face-card" x="952" y="984"/>
+      <use href="#face-card" x="22" y="1032"/>
+      <use href="#face-card" x="163" y="1032"/>
+      <use href="#face-card" x="212" y="1032"/>
+      <use href="#face-card" x="310" y="1032"/>
+      <use href="#face-card" x="360" y="1032"/>
+      <use href="#face-card" x="456" y="1032"/>
+      <use href="#face-card" x="504" y="1032"/>
+      <use href="#face-card" x="602" y="1032"/>
+      <use href="#face-card" x="650" y="1032"/>
+      <use href="#face-card" x="748" y="1032"/>
+      <use href="#face-card" x="952" y="1032"/>
+    </g>
+  </g>
+  <g id="category-symbols" font-size="8">
+    <use href="#home" x="95" y="95"/>
+    <use href="#search" x="95" y="95"/>
+    <use href="#search" x="95" y="395"/>
+    <use href="#diamond" x="95" y="395"/>
+    <use href="#plus" x="95" y="995"/>
+    <use href="#arrow" x="95" y="995" color="#1b77d5"/>
+    <use href="#arrow" x="95" y="995" color="#1b77d5" transform="translate(0 0) scale(-1 1)"/>
+  </g>
+  <g id="category-labels" fill="#303030" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">
+    <text x="123" y="160" data-ocr="home">home</text>
+    <text x="123" y="309" data-ocr="cloud">cloud</text>
+    <text x="123" y="608" data-ocr="wifi">wifi</text>
+    <text x="123" y="120" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" data-ocr="search"> </text>
+    <text x="123" y="120" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search"> </text>
+    <text data-ocr="search" y="0" transform="translate(123 120) scale(1 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text data-ocr="search" y="0" transform="translate(123 120) scale(1 1)"> </text>
+    <text x="123" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 3)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123"/>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="15" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="15" data-ocr="search" transform="translate(0 3)"> </text>
+    <text x="123" y="120" font-size="15" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123"/>
+    <text x="123" y="120" font-size="15" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 2)"> </text>
+    <text x="123" y="120" font-size="14" data-ocr="search" transform="translate(0 1)"> </text>
+    <text x="123 123 123 123 123 123 123 123 123 123 123 123 123 123 123 123 123 123 124 124 124 124 124 124 124 124 124 124 124 124 124 124 124 124 124 124" transform="translate(0 1)"> <|det|>[123 120) scale(1 1)"> <|det|> x="123" y="120" font-size="14" transform="translate(0 1)"> <|det|>[0 1)"> <|det|> x="0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 3)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)">"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)"> 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1"> <|det|> x="0 3)"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)"> <|det|> x="0 1)">"> <|det|> x="0 1)"> <|det|>[0 1)"> <|det|> x="0 1)"> <|det|>[0 1)"> <|det|>[0 3)"> <|det|>[0 1)"> <|det|>[0 3)"> <|det|>[0 1)"> <|det|>[0 1)">"> <|det|> x="0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> <|det|>[0 1)"> 0 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"> </text>
+    </g>
+    <g id="category-rings" fill="none" stroke-width="5">
+      <circle cx="275" cy="120" r="21" stroke="#e5a000"/>
+      <circle cx="123" cy="120" r="21" stroke="#1b77d5"/>
+      <circle cx="123" cy="120" r="21" stroke="#1b77d5" transform="translate(0 1)"/>
+      <circle cx="123" cy="120" r="21" stroke="#1b77d5" transform="translate(0 1)"/>
+      <circle cx="123" cy="119" r="21" stroke="#1b77d5" transform="translate(0 1)"/>
+      <circle cx="123" cy="120" r="21" stroke="#1c1c1c" transform="translate(0 1)"/>
+      <circle cx="123" cy="120" r="21" stroke="#e5a000"/>
+    </g>
+    <use href="#arrow" x="275" y="120" color="#e5a000"/>
+    <use href="#arrow" x="123" y="120" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#arrow" x="0" y="1" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#arrow" x="0" y="1" color="#1c1c1c" transform="translate(0 1)"/>
+    <use href="#triangle" x="123" y="120" color="#e5a000"/>
+    <use href="#triangle" x="123" y="120" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#triangle" x="123" y="120" color="#1c1c1c" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#triangle" x="0" y="1" color="#e5a000"/>
+    <use href="#triangle" x="0" y="1" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#triangle" x="0" y="1" color="#1c1c1c" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1" transform="translate(123 120)"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="120" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="120" transform="translate(0 120)"/>
+    <use href="#arrow" x="0" y="1" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#open-arrow" x="0" y="1" color="#e5a000"/>
+    <use href="#open-arrow" x="0" y="1" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#open-arrow" x="0"/>
+    <use href="#open-arrow" x="0" y="1" color="#e5a000"/>
+    <use href="#open-arrow" x="0" y="0" transform="translate(0 1)"/>
+    <use href="#open-arrow" x="0" y="1" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#line" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)" stroke-width="5"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1"/>
+    <use href="#open-arrow" x="0" y="1" color="#e5a000"/>
+    <use href="#open-arrow" x="0" y="3" color="#1b77d5" transform="translate(0 1)"/>
+    <use href="#triangle" x="0" y="1" color="#e5a000"/>
+    <use href="#triangle" y="1" color="#1c1c1c"/>
+    <use href="#triangle" x="0" y="1" color="#e5a000" transform="translate(0 1)"/>
+    <use href="#arrow" x="0" y="1" color="#1b77d5" transform="translate(0 3)"/>
+    <use href="#arrow" x="0" y="1" color="#1c1c1c" transform="translate(0 1)"/>
+    <use href="#line" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline-arc" x="0" y="1" transform="translate(0 1)"/>
+    <use href="#outline" x="0" y="1" transform="translate(0 1)">
+      <path d="M0 0C0 0 0 0 1 0 1 0 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1H0Z" fill="#e5a000"/>
+    </g>
+  </g>
+  <g id="task-labels" fill="#303030" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">
+    <text x="123" y="120" data-ocr="search">search</text>
+    <text x="123" y="120" data-ocr="search">search</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task 1</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task2</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task4</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task1</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3 2 1">3 2 1</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3<tspan x="123" y="120" font-size="14">task</tspan></text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3x3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3x3</text>
+    <text x="123" y="120" font-size="14" data-ocr="3">3</text>
+    <text x="123" y="120" font-size="14" data-ocr="3 3 3">3 3 3</text>
+    <text x="123" y="120" font-size="14" data-ocr="3 3 3">3 3 3</text>
+    <text x="123" y="0" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" y="0" transform="rotate(90 1.5 1.5)">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">task</text>
+    <text x="123" y="120" font-size="14" data-ocr="task">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3" y="0">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3x 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3" transform="translate(0 1)">task</text>
+    <text x="0" y="0" font-size="15" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0" font-size="15" data-ocr="task" transform="translate(0 1)">t e</text>
+    <text x="0" y="0" font-size="15" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1)">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1" transform="translate(0 1)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1)">3 3 3 3 3 3 3 3 3 3 3 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1" transform="translate(0 1)">task</text>
+    <text font-size="14" data-ocr="task" transform="translate(0 1)"><tspan fill="#1b77d5">task</tspan></text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" data-ocr="task" transform="translate(0 1)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text font-size="14" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(123 120) skewX(45)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1) skewX(45)">3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1x" transform="translate(0 1)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="rotate(90 1.5 1.5)">task</text>
+    <text x="0" y="0" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 1) skewX(45)">task</text>
+
+    <text x="0" y="0" data-ocr="search" transform="translate(0 120)">search</text>
+    <text x="0" y="0" data-ocr="search" transform="translate(0 120)">search</text>
+    <text x="0" y="0" data-ocr="search" transform="rotate(90 1.5 1.5)">search</text>
+    <text x="0" y="0" data-ocr="search" transform="translate(0 120) skewX(45)">search</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 120) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 120) skewX(45)">task</text>
+    <text font-size="14" data-ocr="task" transform="translate(0 120) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1" transform="translate(0 1)">1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1">1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(0 120) skewX(45)">task</text>
+    <text font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" data-ocr="task" transform="translate(0 120) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" fill="#e5a000" transform="translate(0 120) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="task" transform="translate(123 120) skewX(45)">task</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1" transform="translate(-0 1)">1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1 1 1 1 1 1 1 1" transform="translate(0 1)">1 1 1 1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1 1 1" transform="translate(0 1) skewX(45)">1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1 1" transform="translate(0 1) skewX(45)">1 1 1 1 1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1" transform="translate(0 1) skewX(45)">1 1 1 1 1 1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1" transform="rotate(90 1.5 1.5)">1 1 1</text>
+    <text x="0" y="0" font-size="14" data-ocr="1 1 1" transform="translate(0 1) skewX(-45)">1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</text>
+    <g id="cropped-rings">
+      <circle cx="0" cy="0" r="1" fill="#1b77d5"/>
+      <circle cx="0" cy="0" r="1" fill="#1b77d5" transform="translate(0 1)"/>
+      <circle cx="0" cy="0" r="1" fill="#e5a000" transform="translate(0 1)"/>
+      <circle cx="0" cy="0" r="1" fill="#e5a000" transform="translate(0 1) skewX(45)"/>
+      <circle cx="0" cy="0" r="1" fill="#e5a000" transform="translate(0 1) skewX(45)"/>
+    </g>
+    <g id="cropped-arrows">
+      <circle cx="0" cy="0" r="1" fill="#1b77d5" transform="translate(0 1)"/>
+      <circle cx="0" cy="0">
+        <circle r="1" fill="#e5a000" stroke="#1b77d5" stroke-dasharray="1 1" cy="0" transform="rotate(90 1.5 1.5)" stroke-width="1"/>
+      </g>
+      <g id="cropped-dots" fill="#e5a000" stroke="#1b77d5" stroke-dasharray="1 1" stroke-width="1">
+        <circle cx="0" cy="0" r="1" transform="rotate(45)"/>
+        <circle cx="0" cy="0" r="1" transform="rotate(90)"/>
+        <circle cx="0" cy="0" r="1" transform="translate(0 1) skewX(-45)"/>
+      </g>
+    </g>
+  </g>
+</svg>

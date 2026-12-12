@@ -1,12 +1,18 @@
 import base64
 import io
-import re
 import sys
 from pathlib import Path
-from xml.etree import ElementTree
 
 from openai import OpenAI
 from PIL import Image, ImageOps
+
+from svg_utils import (
+    IncompleteSVGError,
+    SVGValidationError,
+    extract_svg,
+    sanitize_svg,
+    validate_svg,
+)
 
 
 def flatten_alpha(image):
@@ -41,9 +47,17 @@ with client.chat.completions.create(
         if chunk.choices:
             output.write(chunk.choices[0].delta.content or "")
 
-match = re.search(r"<svg\b.*?</svg>", raw_path.read_text(encoding="utf-8"), re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output-vllm.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+try:
+    svg, stripped = sanitize_svg(extract_svg(raw_path.read_text(encoding="utf-8")))
+except IncompleteSVGError as exc:
+    raise RuntimeError(f"Incomplete SVG. See output-vllm.txt. ({exc})") from exc
+try:
+    validate_svg(svg)
+except SVGValidationError as exc:
+    Path("output-vllm.invalid.svg").write_text(svg, encoding="utf-8")
+    raise RuntimeError(
+        f"Invalid SVG. Wrote output-vllm.invalid.svg. ({exc})"
+    ) from exc
+if stripped:
+    print(f"removed {stripped} leaked special token(s) from the SVG")
 Path("output-vllm.svg").write_text(svg, encoding="utf-8")

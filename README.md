@@ -72,6 +72,10 @@ the long edge to 2048 pixels while preserving the aspect ratio, then center
 the image on a gray **2048 × 2048** canvas without tiling. Transparent pixels
 are composited onto white first, so images with alpha do not turn black.
 
+On Apple Silicon Macs, the community-maintained [local web workbench](https://github.com/Ziang-Chen/ultimate-svg-metal#run-on-your-mac)
+runs the original BF16 weights on Metal using [unlimited-svg-mlx](https://github.com/Anionex/unlimited-svg-mlx).
+Download the workbench ZIP and double-click `Run.command` to start it.
+
 ### Temperature
 
 Both examples run greedily by default (`do_sample=False` in Transformers,

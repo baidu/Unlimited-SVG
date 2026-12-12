@@ -67,15 +67,16 @@ On the decoding side, its mixture-of-experts (MoE) architecture activates only ~
 
 Run from the repository root on x86-64 Linux with `uv`, a compatible NVIDIA
 driver, and a free BF16-capable GPU. Use the Hugging Face model `baidu/Unlimited-SVG`, which supports
-2048 × 2048 global inference. Both examples use `ImageOps.pad` to resize
+2048 × 2048 global inference. All examples use `ImageOps.pad` to resize
 the long edge to 2048 pixels while preserving the aspect ratio, then center
 the image on a gray **2048 × 2048** canvas without tiling. Transparent pixels
 are composited onto white first, so images with alpha do not turn black.
+The [MLX](#mlx-apple-silicon) example runs on Apple Silicon Macs instead.
 
 ### Temperature
 
-Both examples run greedily by default (`do_sample=False` in Transformers,
-`temperature=0` in vLLM) for deterministic output. Tune the sampling
+All examples run greedily by default (`do_sample=False` in Transformers,
+`temperature=0` in vLLM, `--temperature 0` in MLX) for deterministic output. Tune the sampling
 temperature to the image type:
 
 - **CAD, diagrams, charts, and other images that need exact detail
@@ -86,7 +87,7 @@ temperature to the image type:
 
 To sample with Transformers, pass `do_sample=True` and a `temperature`
 instead of the greedy override above; with vLLM, set `temperature` in the
-request.
+request; with MLX, pass `--temperature`.
 
 ### Transformers
 
@@ -289,6 +290,38 @@ Run inference in a second terminal once the server is ready.
 ```bash
 .venv-svg-vllm/bin/python infer_vllm.py /path/to/image.png
 ```
+
+### MLX (Apple Silicon)
+
+Run on an Apple Silicon Mac with `uv`. This example uses
+[`Xylolabs/Unlimited-SVG-MLX-bf16`](https://huggingface.co/Xylolabs/Unlimited-SVG-MLX-bf16),
+a community MLX conversion of `baidu/Unlimited-SVG` in bfloat16 without
+quantization, and [`infer_mlx.py`](infer_mlx.py), adapted from the script
+Xylolabs publishes with the weights. Peak memory is about 9 GB.
+
+`infer_mlx.py` declares its dependencies inline, so `uv run` installs them
+into a cached environment on the first run.
+
+```bash
+uv run infer_mlx.py /path/to/image.png --out output.svg
+```
+
+To use a virtual environment instead, install the same versions.
+
+```bash
+uv venv .venv-svg-mlx --python 3.12
+uv pip install --python .venv-svg-mlx/bin/python \
+  mlx-vlm==0.8.1 mlx==0.32.5 numpy==2.5.5 pillow==13.0.0 \
+  huggingface_hub==2.6.0
+.venv-svg-mlx/bin/python infer_mlx.py /path/to/image.png --out output.svg
+```
+
+The script reads the weights from the local Hugging Face cache when they are
+there and downloads them otherwise. It writes the raw model output next to
+the SVG (`output.txt`) and prints load, prefill and decode times. Add
+`--temperature 0.5` for natural scenes and photos (see
+[Temperature](#temperature)), `--max-tokens` to cap the output length, or
+`--model` to load the weights from another repository or a local directory.
 
 ## Citation
 

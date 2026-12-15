@@ -48,6 +48,11 @@ SIZE = 2048
 PROMPT = "<image> SVG:"
 EOS = 1
 ROWS = 8  # query rows of the 128 x 128 SAM grid per attention chunk
+# Decoding steps between clears of MLX's buffer cache. The KV cache grows in
+# 256-token steps and MLX keeps each outgrown buffer for reuse, so without
+# clearing, the cache grows with the square of the drawing's length: over
+# 100 GB for a 30,000-token drawing.
+CLEAR_EVERY = 256
 
 
 def sam_global_attention(self, x):
@@ -178,7 +183,7 @@ def prefill(model, processor, image):
 
 def generate(model, processor, image, max_tokens=30000, temperature=0.0):
     logits, cache = prefill(model, processor, image)
-    for _ in range(max_tokens):
+    for step in range(1, max_tokens + 1):
         if temperature > 0:
             token = mx.random.categorical(
                 logits.astype(mx.float32) / temperature
@@ -189,6 +194,8 @@ def generate(model, processor, image, max_tokens=30000, temperature=0.0):
         if token.item() == EOS:
             return
         yield token.item()
+        if step % CLEAR_EVERY == 0:
+            mx.clear_cache()
         logits = model.language_model(token[None], cache=cache).logits[:, -1]
 
 

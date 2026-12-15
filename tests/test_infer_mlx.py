@@ -156,6 +156,13 @@ class GenerateTest(unittest.TestCase):
         model = self._model([5] * 10)
         self.assertEqual(self._generate(model, max_tokens=3), [7, 5, 5])
 
+    def test_buffer_cache_is_cleared_while_decoding(self):
+        model = self._model([5] * 700)
+        with mock.patch.object(infer_mlx.mx, "clear_cache") as clear:
+            tokens = self._generate(model, max_tokens=600)
+        self.assertEqual(len(tokens), 600)
+        self.assertEqual(clear.call_count, 600 // infer_mlx.CLEAR_EVERY)
+
 
 if __name__ == "__main__":
     unittest.main()

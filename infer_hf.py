@@ -1,8 +1,6 @@
-import re
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree
 
 import torch
 from PIL import Image, ImageOps
@@ -10,6 +8,8 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+
+from svg_output import extract_svg
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -63,9 +63,5 @@ with TemporaryDirectory() as directory:
         )
 
 Path("output.txt").write_text(raw, encoding="utf-8")
-match = re.search(r"<svg\b.*?</svg>", raw, re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+svg = extract_svg(raw, "output.txt")
 Path("output.svg").write_text(svg, encoding="utf-8")

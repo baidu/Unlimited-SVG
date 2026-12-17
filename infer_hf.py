@@ -1,8 +1,6 @@
-import re
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree
 
 import torch
 from PIL import Image, ImageOps
@@ -10,6 +8,14 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer
+
+from svg_utils import (
+    IncompleteSVGError,
+    SVGValidationError,
+    extract_svg,
+    sanitize_svg,
+    validate_svg,
+)
 
 model_name = "baidu/Unlimited-SVG"
 image_path = sys.argv[1]
@@ -63,9 +69,17 @@ with TemporaryDirectory() as directory:
         )
 
 Path("output.txt").write_text(raw, encoding="utf-8")
-match = re.search(r"<svg\b.*?</svg>", raw, re.DOTALL)
-if match is None:
-    raise RuntimeError("Incomplete SVG. See output.txt.")
-svg = match.group()
-ElementTree.fromstring(svg)
+try:
+    svg, stripped = sanitize_svg(extract_svg(raw))
+except IncompleteSVGError as exc:
+    raise RuntimeError(f"Incomplete SVG. See output.txt. ({exc})") from exc
+try:
+    validate_svg(svg)
+except SVGValidationError as exc:
+    Path("output.invalid.svg").write_text(svg, encoding="utf-8")
+    raise RuntimeError(
+        f"Invalid SVG. Wrote output.invalid.svg. ({exc})"
+    ) from exc
+if stripped:
+    print(f"removed {stripped} leaked special token(s) from the SVG")
 Path("output.svg").write_text(svg, encoding="utf-8")

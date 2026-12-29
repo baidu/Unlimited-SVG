@@ -96,7 +96,7 @@ For more details, see the [Unlimited SVG Bench repository](https://github.com/er
 
 Run from the repository root on x86-64 Linux with `uv`, a compatible NVIDIA
 driver, and a free BF16-capable GPU. Use the Hugging Face model `baidu/Unlimited-SVG`, which supports
-2048 × 2048 global inference. Both examples use `ImageOps.pad` to resize
+2048 × 2048 global inference. Both examples use `pad_to_square` to resize
 the long edge to 2048 pixels while preserving the aspect ratio, then center
 the image on a gray **2048 × 2048** canvas without tiling. Transparent pixels
 are composited onto white first, so images with alpha do not turn black.
@@ -160,6 +160,24 @@ def flatten_alpha(image):
     return white
 
 
+def pad_to_square(image):
+    """Pad an RGB image to 2048x2048 on gray, preserving aspect ratio.
+
+    Like ImageOps.pad, except the scaled short side is clamped to one
+    pixel: ImageOps.pad rounds it to 0 at aspect ratios of 4096:1 or
+    more (e.g. a 10000x1 banner) and resize then raises ValueError.
+    """
+    if image.width >= image.height:
+        size = (2048, max(1, round(image.height / image.width * 2048)))
+    else:
+        size = (max(1, round(image.width / image.height * 2048)), 2048)
+    resized = image.resize(size, Image.Resampling.BICUBIC)
+    canvas = Image.new("RGB", (2048, 2048), (127, 127, 127))
+    canvas.paste(resized, (round((2048 - size[0]) / 2),
+                           round((2048 - size[1]) / 2)))
+    return canvas
+
+
 model_path = snapshot_download(model_name)
 tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
 options = {"low_cpu_mem_usage": True}
@@ -186,9 +204,8 @@ model.generate = generate
 with TemporaryDirectory() as directory:
     prepared = Path(directory) / "input.png"
     with Image.open(image_path) as image:
-        ImageOps.pad(
-            flatten_alpha(ImageOps.exif_transpose(image)), (2048, 2048),
-            method=Image.Resampling.BICUBIC, color=(127, 127, 127),
+        pad_to_square(
+            flatten_alpha(ImageOps.exif_transpose(image)),
         ).save(prepared)
     with torch.inference_mode():
         raw = model.infer(
@@ -283,11 +300,28 @@ def flatten_alpha(image):
     return white
 
 
+def pad_to_square(image):
+    """Pad an RGB image to 2048x2048 on gray, preserving aspect ratio.
+
+    Like ImageOps.pad, except the scaled short side is clamped to one
+    pixel: ImageOps.pad rounds it to 0 at aspect ratios of 4096:1 or
+    more (e.g. a 10000x1 banner) and resize then raises ValueError.
+    """
+    if image.width >= image.height:
+        size = (2048, max(1, round(image.height / image.width * 2048)))
+    else:
+        size = (max(1, round(image.width / image.height * 2048)), 2048)
+    resized = image.resize(size, Image.Resampling.BICUBIC)
+    canvas = Image.new("RGB", (2048, 2048), (127, 127, 127))
+    canvas.paste(resized, (round((2048 - size[0]) / 2),
+                           round((2048 - size[1]) / 2)))
+    return canvas
+
+
 buffer = io.BytesIO()
 with Image.open(sys.argv[1]) as image:
-    ImageOps.pad(
-        flatten_alpha(ImageOps.exif_transpose(image)), (2048, 2048),
-        method=Image.Resampling.BICUBIC, color=(127, 127, 127),
+    pad_to_square(
+        flatten_alpha(ImageOps.exif_transpose(image)),
     ).save(buffer, format="PNG")
 url = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 client = OpenAI(base_url="http://127.0.0.1:10000/v1", api_key="EMPTY", timeout=6000)

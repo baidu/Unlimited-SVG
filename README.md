@@ -319,6 +319,23 @@ Run inference in a second terminal once the server is ready.
 .venv-svg-vllm/bin/python infer_vllm.py /path/to/image.png
 ```
 
+### Check local SVG references (optional)
+
+From a repository checkout, run this after generation to catch duplicate IDs
+and missing local targets before opening a drawing in another renderer.
+
+```bash
+python check_svg_refs.py output.svg
+# For the vLLM example, use output-vllm.svg instead.
+```
+
+The check uses the Python standard library. It reports issues on stderr and
+exits with status 1 on an input error or finding. It leaves every file intact.
+It checks simple fragment links in href and xlink:href and single local url()
+values in paint, clip, filter, mask and marker attributes. It does not resolve
+CSS, external files, encoded fragments or paint fallbacks. A clean result
+does not establish rendering equivalence.
+
 ## Citation
 
 ```bibtex
